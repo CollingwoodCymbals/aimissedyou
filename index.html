@@ -51,6 +51,10 @@ input:focus{outline:4px solid var(--r);outline-offset:0}
 .step .big{font-size:44px;color:var(--w);margin:4px 0 6px}
 .step .price{font-family:Anton,Impact,sans-serif;font-size:40px;color:var(--y);margin-bottom:8px}
 .step p{margin:0;color:#ddd;font-size:17px}
+.step{display:flex;flex-direction:column}
+.step p{flex:1}
+.step .btn{font-size:22px;padding:12px;margin-top:18px;border:0;box-shadow:none}
+.step .btn.y{background:var(--y);color:var(--k)}
 .todo{background:var(--r);color:var(--w);padding:0 6px}
 .end{text-align:center;padding:60px 20px 64px}
 .end .big{font-size:58px;margin-bottom:24px}
@@ -97,9 +101,9 @@ footer{background:var(--k);color:#aaa;font-size:13px;text-align:center;padding:1
 
 <div class="band">
   <div class="wrap steps">
-    <div class="step"><div class="n">1</div><div class="big">Free check</div><div class="price">£0</div><p>See who the AIs recommend instead of you.</p></div>
-    <div class="step"><div class="n">2</div><div class="big">We fix it</div><div class="price">£295</div><p>Done for you. Re-tested after 4 weeks.</p></div>
-    <div class="step"><div class="n">3</div><div class="big">Stay on top</div><div class="price">£79/month</div><p>Checked every month. Cancel any time.</p></div>
+    <div class="step"><div class="n">1</div><div class="big">Free check</div><div class="price">£0</div><p>See who the AIs recommend instead of you.</p><a class="btn y" href="#checkForm">Check free</a></div>
+    <div class="step"><div class="n">2</div><div class="big">We fix it</div><div class="price">£295</div><p>Done for you. Re-tested after 4 weeks.</p><a class="btn" href="https://buy.stripe.com/4gMbJ02Dy88h4JNgfr24000">Pay £295</a></div>
+    <div class="step"><div class="n">3</div><div class="big">Stay on top</div><div class="price">£79/month</div><p>Checked every month. Cancel any time.</p><a class="btn" href="https://buy.stripe.com/eVq8wO6TOgEN1xB8MZ24001">Start £79/month</a></div>
   </div>
 </div>
 
