@@ -71,6 +71,23 @@ footer{background:var(--k);color:#aaa;font-size:13px;text-align:center;padding:1
 }
 @media (max-width:380px){.top{font-size:10.5px;letter-spacing:.5px}h1{font-size:46px}.btn{font-size:26px}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2542129999646518');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2542129999646518&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="top">ChatGPT &bull; Google &bull; Copilot &bull; Claude &bull; Perplexity</div>
@@ -102,8 +119,8 @@ footer{background:var(--k);color:#aaa;font-size:13px;text-align:center;padding:1
 <div class="band">
   <div class="wrap steps">
     <div class="step"><div class="n">1</div><div class="big">Free check</div><div class="price">£0</div><p>See who the AIs recommend instead of you.</p><a class="btn y" href="#checkForm">Check free</a></div>
-    <div class="step"><div class="n">2</div><div class="big">We fix it</div><div class="price">£295</div><p>Done for you. Re-tested after 4 weeks.</p><a class="btn" href="https://buy.stripe.com/4gMbJ02Dy88h4JNgfr24000">Pay £295</a></div>
-    <div class="step"><div class="n">3</div><div class="big">Stay on top</div><div class="price">£79/month</div><p>Checked every month. Cancel any time.</p><a class="btn" href="https://buy.stripe.com/eVq8wO6TOgEN1xB8MZ24001">Start £79/month</a></div>
+    <div class="step"><div class="n">2</div><div class="big">We fix it</div><div class="price">£295</div><p>Done for you. Re-tested after 4 weeks.</p><a class="btn" href="https://buy.stripe.com/4gMbJ02Dy88h4JNgfr24000" onclick="if(window.fbq)fbq('track','InitiateCheckout',{value:295,currency:'GBP'})">Pay £295</a></div>
+    <div class="step"><div class="n">3</div><div class="big">Stay on top</div><div class="price">£79/month</div><p>Checked every month. Cancel any time.</p><a class="btn" href="https://buy.stripe.com/eVq8wO6TOgEN1xB8MZ24001" onclick="if(window.fbq)fbq('track','InitiateCheckout',{value:79,currency:'GBP'})">Start £79/month</a></div>
   </div>
 </div>
 
@@ -128,7 +145,7 @@ footer{background:var(--k);color:#aaa;font-size:13px;text-align:center;padding:1
     fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form))})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
       .then(function(res){
-        if(res.ok&&res.j.success===true){form.reset();btn.textContent='Done!';show('Got it. Your results land in your inbox within 24 hours.',true);}
+        if(res.ok&&res.j.success===true){if(window.fbq)fbq('track','Lead');form.reset();btn.textContent='Done!';show('Got it. Your results land in your inbox within 24 hours.',true);}
         else{throw new Error('fail');}
       })
       .catch(function(){btn.disabled=false;btn.textContent='Check my business free';show('That didn\u2019t send. Try again in a minute.',false);});
